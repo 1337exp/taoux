@@ -205,6 +205,18 @@ describe('History', () => {
             expect(h.undoLabel).toBe('first');
         });
 
+        it('серия, вернувшаяся к началу и пошедшая дальше, это новый шаг, а не часть прошлого (протяжка туда и обратно через начало)', () => {
+            const h = new History('A', 100, () => time, { coalesceMs: Infinity });
+            h.commit('B', 'other', 'other');
+            h.seal();
+            h.commit('C', 'k', 'k1');
+            h.commit('B', 'k', 'k2'); // the drag passes its start / протяжка проходит своё начало
+            h.commit('D', 'k', 'k3'); // and goes on / и идёт дальше
+            expect(h.undoLabel).toBe('k3');
+            expect(h.undo()).toBe('B');
+            expect(h.undo()).toBe('A');
+        });
+
         it('подписи переживают save и restore, а история без подписей возвращается без них', () => {
             const h = make();
             h.commit('B', undefined, 'add b');

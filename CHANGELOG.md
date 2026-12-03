@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.2
+
+Nothing to migrate: a fix of `History`.
+
+- **A series that came back to its start no longer merges into the step before.** Edits with one key replace each other; when they bring the state back to where the series began, its entry goes. The key stayed, so an edit that went on (a drag that passed its own start, a number typed, erased and typed again) was merged into the PREVIOUS step, an edit of another field, and one undo took both back. Now the series ends with its entry, and an edit that goes on is a new step.
+
 ## 0.18.1
 
 Nothing to migrate: the skill and the tests only.

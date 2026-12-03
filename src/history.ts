@@ -129,11 +129,16 @@ export class History {
         if (coalesce) {
             this.states[this.index] = state;
             // Back to the state before the series of edits: no entry is needed.
-            // Вернулись к состоянию до серии правок: запись не нужна.
+            // The series is gone with it: an edit that goes on (a drag that passed its start) is a new step, not a part of the step before.
+            // Вернулись к состоянию до серии правок: запись не нужна. Серия ушла вместе с ней: правка дальше (протяжка прошла своё начало) это новый шаг,
+            // а не часть предыдущего.
             if (this.states[this.index - 1] === state) {
                 this.states.pop();
                 this.labels.pop();
                 this.index--;
+                this.lastKey = undefined;
+                this.lastTime = t;
+                return true;
             }
         } else {
             this.states.length = this.index + 1;
